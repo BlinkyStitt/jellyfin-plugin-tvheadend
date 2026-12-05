@@ -18,3 +18,7 @@ jobs:
     uses: jellyfin/jellyfin-meta-plugins/.github/workflows/scan-codeql.yaml@master
     with:
       repository-name: jellyfin/jellyfin-plugin-tvheadend
+
+concurrency:
+  group: pr-ci-scan-codeql.yaml-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
