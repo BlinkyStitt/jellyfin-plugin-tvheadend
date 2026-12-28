@@ -18,5 +18,5 @@ jobs:
     uses: jellyfin/jellyfin-meta-plugins/.github/workflows/build.yaml@master
 
 concurrency:
-  group: pr-ci-build.yaml-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  group: pr-ci-build.yaml-${{ github.event_name }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref_type == 'branch' && github.run_attempt == '1' && github.ref) || github.run_id }}
   cancel-in-progress: true
